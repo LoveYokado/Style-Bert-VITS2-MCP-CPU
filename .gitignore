@@ -9,6 +9,7 @@ dist/
 ._*
 
 /*.yml
+!/config.yml
 !/default_config.yml
 /bert/*/*.bin
 /bert/*/*.h5
@@ -36,6 +37,7 @@ dist/
 *.bak
 /mos_results/
 
+models.json
 safetensors.ipynb
 *.wav
 /static/
@@ -45,3 +47,7 @@ safetensors.ipynb
 
 playground.ipynb
 playgrounds/
+
+# Aider Studio (auto-added)
+REPO_MAP.md
+.aider/

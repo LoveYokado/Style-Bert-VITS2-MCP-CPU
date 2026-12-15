@@ -1,0 +1,9 @@
+# SBV2 MCP (FastMCP 版) 用 Dockerfile.mcp (2026-12-09)
+FROM python:3.10-slim
+WORKDIR /app
+RUN pip install --no-cache-dir "mcp<2" httpx
+COPY mcp_server.py /app/mcp_server.py
+ENV SBV2_API_URL=http://sbv2-cpu:8000
+ENV MCP_HOST=0.0.0.0
+ENV MCP_PORT=8080
+CMD ["python3", "mcp_server.py"]

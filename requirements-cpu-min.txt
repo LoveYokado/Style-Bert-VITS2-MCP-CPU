@@ -1,0 +1,17 @@
+# SBV2 editor (server_editor.py) CPU・合成専用 最小 requirements
+# 元の requirements-cpu.txt から、他言語フロントエンドと学習・変換系を落とした。
+accelerate
+num2words
+numba
+numpy<2
+onnxruntime
+transformers
+loguru
+requests
+torch==2.6.0
+torchaudio==2.6.0
+fastapi
+uvicorn
+pyopenjtalk-dict
+pyworld-prebuilt
+scipy

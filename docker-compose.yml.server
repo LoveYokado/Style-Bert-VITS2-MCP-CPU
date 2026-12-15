@@ -1,0 +1,48 @@
+services:
+  tailscale:
+    image: tailscale/tailscale:latest
+    container_name: sbv2-tailscale
+    environment:
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=true
+      - TS_HOSTNAME=your-sbv2-server
+    command: ["tailscaled", "--statedir=/var/lib/tailscale", "--tun=userspace-networking"]
+    volumes:
+      - "./tailscale:/var/lib/tailscale"
+    restart: unless-stopped
+    networks:
+      - global_link
+
+  sbv2-cpu:
+    build:
+      context: .
+      dockerfile: Dockerfile.deploy
+    container_name: style-bert-vits2-cpu
+    ports:
+      - "5051:8000"
+    volumes:
+      - ./model_assets:/home/user/app/model_assets
+      - ./configs:/home/user/app/configs
+      - ./bert:/home/user/app/bert
+    restart: unless-stopped
+    networks:
+      - global_link
+
+  sbv2-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+    container_name: style-bert-vits2-mcp
+    network_mode: service:tailscale
+    depends_on:
+      - tailscale
+      - sbv2-cpu
+    environment:
+      - SBV2_API_URL=http://sbv2-cpu:8000
+    volumes:
+      - ./models.json:/app/models.json:ro
+    restart: unless-stopped
+
+networks:
+  global_link:
+    external: true

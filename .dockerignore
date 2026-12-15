@@ -12,7 +12,15 @@
 !/static/
 
 !/config.py
+!/config.yml
 !/default_config.yml
 !/initialize.py
+!/mcp_server.py
+!/models.json
 !/requirements.txt
+!/requirements-cpu.txt
 !/server_editor.py
+!/server_fastapi.py
+!/requirements-cpu-min.txt
+!/sbv2-cpu-synth-client.py
+!/download_jp_bert.py

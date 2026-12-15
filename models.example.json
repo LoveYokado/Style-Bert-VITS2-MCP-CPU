@@ -1,0 +1,17 @@
+{
+    "0": {
+        "default_style": "Neutral",
+        "model_file": "model_assets/your-model/your-model.safetensors",
+        "name": "your-model",
+        "style_weights": {
+            "Happy": 5.0,
+            "Neutral": 5.0,
+            "Sad": 5.0
+        }
+    },
+    "1": {
+        "default_style": "Neutral",
+        "model_file": "model_assets/another-model/another-model.safetensors",
+        "name": "another-model"
+    }
+}
